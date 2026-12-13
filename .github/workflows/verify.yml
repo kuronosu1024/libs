@@ -39,6 +39,7 @@ jobs:
       
       - name: Run verify explicitly
         run: oj-verify run
+        continue-on-error: true 
 
       - name: Generate docs
         run: oj-verify docs

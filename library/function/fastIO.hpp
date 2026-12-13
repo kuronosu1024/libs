@@ -30,7 +30,7 @@ namespace nosulib{
             return ret * (m?-1:1);
         }
         lll nextNum128(){
-            ll ret = 0; bool m = false;
+            lll ret = 0; bool m = false;
             while (*pos != '-' && (*pos < '0' || *pos > '9') ) pos++;
             if(*pos == '-'){ m = true; pos++; } 
             while ('0' <= *pos && *pos <= '9'){

@@ -27,7 +27,7 @@ jobs:
       - name: Install oj-verify
         run: pip install online-judge-verify-helper
 
-       # 1. キャッシュ対象を timestamps.remote.json に変更
+      # 1. キャッシュ対象を timestamps.remote.json に変更
       - name: Cache oj-verify
         uses: actions/cache@v4
         with:
@@ -38,10 +38,9 @@ jobs:
           restore-keys: |
             oj-verify-${{ runner.os }}-
 
-      # 2. run 実行時に remote 側のタイムスタンプを更新させる
+      # 2. オプションなしでそのまま実行（自動で timestamps.remote.json を読み書きします）
       - name: Run verify explicitly
-        run: |
-          oj-verify run --marker timestamps.remote.json
+        run: oj-verify run
         continue-on-error: true
 
       - name: Generate docs
